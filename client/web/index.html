@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QR code login</title>
+  <link href="./style.css" rel="stylesheet" />
+  <script src="https://www.unpkg.com/qrcode@1.4.4/build/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="page">
+    <!-- Topbar nhỏ gọn để quay clip -->
+    <header class="topbar">
+      <div class="brand-dot"></div>
+      <div class="brand">Scan to Sign-in</div>
+      <button id="logout-btn" class="btn ghost none">Logout</button>
+    </header>
+
+    <!-- Card trung tâm -->
+    <main class="card">
+      <!-- Hàng thông tin user -->
+      <section class="userline">
+        <div class="avatar" id="avatar"></div>
+        <div class="meta">
+          <div class="name"><b id="user-info">Guest</b></div>
+          <div class="sub">
+            status: <span id="user-status">—</span>
+            <span class="sep">·</span>
+            msg: <span id="user-msg">Ready</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vùng QR + nút điều khiển WS -->
+      <section id="login-container" class="">
+        <div class="qr-wrap">
+          <canvas id="qr-canvas" class="qr"></canvas>
+          <p id="message" class="muted">Generating QR…</p>
+        </div>
+
+        <div class="controls">
+          <button id="reconnect" class="btn">Refresh</button>
+          <button id="disconnect" class="btn ghost">Disconnect</button>
+        </div>
+      </section>
+
+      <footer class="foot muted">
+        <small>Fast · Private · No password typing</small>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

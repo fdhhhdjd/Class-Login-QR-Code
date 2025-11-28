@@ -1,0 +1,109 @@
+:root{
+    --bg:#0A0F1F;      /* nền tối */
+    --panel:#0E1528;   /* mặt thẻ */
+    --ink:#E6ECF5;     /* chữ chính */
+    --muted:#9AA4B2;   /* chữ phụ */
+    --line:#22304A;    /* viền tinh tế */
+    --accent:#22D3EE;  /* điểm nhấn xanh ngọc */
+  }
+  
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 500px at -10% -20%, #13213b 0, transparent 60%),
+      radial-gradient(900px 500px at 110% 120%, #1b1034 0, transparent 60%),
+      var(--bg);
+  }
+  
+  /* layout tổng để quay TikTok gọn */
+  .page{
+    min-height:100vh;
+    display:grid;
+    grid-template-rows:auto 1fr;
+    place-items:center;
+    padding:20px;
+  }
+  
+  /* topbar */
+  .topbar{
+    width:min(760px, 100%);
+    display:flex; align-items:center; gap:10px;
+    color:var(--muted);
+    padding:6px 0 12px;
+  }
+  .brand-dot{
+    width:10px; height:10px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #e7fbff, var(--accent));
+    box-shadow:0 0 0 1px #0b1327, 0 6px 18px rgba(34,211,238,.35);
+  }
+  .brand{font-weight:800; letter-spacing:.2px}
+  .none{display:none}
+  
+  /* card trung tâm */
+  .card{
+    width:min(760px, 100%);
+    background:linear-gradient(145deg, rgba(14,21,40,.96), rgba(10,16,31,.96));
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:18px;
+    box-shadow:0 22px 60px rgba(0,0,0,.45);
+  }
+  
+  /* user line */
+  .userline{
+    display:flex; align-items:center; gap:12px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--line);
+  }
+  .avatar{
+    width:42px; height:42px; border-radius:12px; flex:0 0 auto;
+    background:radial-gradient(circle at 25% 20%, #f2fdff, #7dd3fc);
+    border:1px solid #0b1327;
+    background-size:cover; background-position:center;
+  }
+  .meta .name{font-weight:800}
+  .meta .sub{color:var(--muted); font-size:12px}
+  .sep{opacity:.5; margin:0 6px}
+  
+  /* QR area */
+  .qr-wrap{
+    margin:16px auto 10px;
+    display:grid; gap:8px; justify-items:center; text-align:center;
+  }
+  .qr{
+    width:240px; height:240px; border-radius:16px;
+    background:#091426; border:1px dashed #2a385a;
+  }
+  .muted{color:var(--muted)}
+  
+  /* buttons */
+  .controls{display:flex; gap:10px; justify-content:center; margin:12px 0 4px}
+  .btn{
+    border:1px solid var(--line);
+    background:#0B1327; color:var(--ink);
+    padding:10px 14px; border-radius:12px; cursor:pointer;
+    transition:.15s ease;
+  }
+  .btn:hover{border-color:#2a3a5e; transform:translateY(-1px)}
+  .btn.ghost{background:transparent}
+  
+  /* footer */
+  .foot{
+    border-top:1px solid var(--line);
+    padding-top:10px;
+    text-align:center;
+  }
+  
+  /* logout ở topbar */
+  #logout-btn{margin-left:auto}
+  
+  /* responsive */
+  @media (max-width:720px){
+    .card{border-radius:16px}
+    .qr{width:220px;height:220px}
+  }
+  
